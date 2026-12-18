@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.woff binary
+fonts/*-OFL.txt -text
+dist/index.html -text

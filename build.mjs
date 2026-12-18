@@ -1,9 +1,10 @@
-import {readFileSync as read,writeFileSync as write} from 'node:fs'
+import {mkdirSync,readFileSync as read,writeFileSync as write} from 'node:fs'
 const txt=file=>read(file,'utf8');
 const f=(fam,file,w)=>"@font-face{font-family:"+fam+";font-weight:"+w+";src:url(data:font/woff;base64,"+read("fonts/"+file+".woff").toString("base64")+") format('woff');font-display:swap}"
 const font=f('Space','SpaceGrotesk_700Bold',700)+f('DM','DMSans_400Regular',400)+f('DM','DMSans_700Bold',700)
 const js=['engine','cases','council','workshop','judge','icons','sky','app'].map(n=>txt('src/'+n+'.js')).join('\n');
 const licenses=['space-grotesk','dm-sans'].map(n=>txt('fonts/'+n+'-OFL.txt')).join('\n')
+mkdirSync('dist', {recursive:true})
 write('dist/index.html',`<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#080b13">
 <title>Human Network · Pass &amp; Play</title>
